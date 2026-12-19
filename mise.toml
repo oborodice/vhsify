@@ -1,3 +1,3 @@
 [tools]
-actionlint = "latest"
-lefthook = "latest"
+actionlint = "1.7.12"
+lefthook = "2.3.2"
