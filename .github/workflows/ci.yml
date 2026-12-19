@@ -14,12 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           components: clippy, rustfmt
 
@@ -27,7 +27,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libdav1d-dev ffmpeg
 
       - name: Cache Rust build
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Check formatting
         run: cargo fmt --check
@@ -47,19 +47,19 @@ jobs:
       PKG_CONFIG_PATH: C:/vcpkg/installed/x64-windows-static-md/lib/pkgconfig
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           components: clippy
 
       # vcpkg はソースからビルドし、3 分ほどかかるのでキャッシュする。キャッシュがあれば外部から何も取得しない
       - name: Cache vcpkg packages
         id: cache-vcpkg
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: C:/vcpkg/installed
           key: ${{ runner.os }}-vcpkg-dav1d-x64-windows-static-md-pkgconf-x64-windows
@@ -69,7 +69,7 @@ jobs:
         run: vcpkg install dav1d:x64-windows-static-md pkgconf:x64-windows
 
       - name: Cache Rust build
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Run clippy
         run: cargo clippy --all-targets -- -D warnings
@@ -87,6 +87,6 @@ jobs:
       pull-requests: write
     steps:
       - name: Auto-merge
-        uses: oborodice/dependabot-auto-merge@v2
+        uses: oborodice/dependabot-auto-merge@09b4bb7d23d9e8889f21e19aface7723331f34a3 # v2.0.0
         with:
           update-types: patch,minor
