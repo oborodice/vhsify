@@ -8,10 +8,13 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
+    permissions:
+      # リリースにファイルをアップロードする
+      contents: write
     name: Build ${{ matrix.artifact }}
     strategy:
       matrix:
