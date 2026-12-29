@@ -78,8 +78,8 @@ jobs:
       - name: Run tests
         run: cargo test --bins --test cli --test image
 
-  # 外部からの PR では lefthook が動いている保証がないので、ワークフローの検査も CI で行う
-  actionlint:
+  # 外部からの PR では lefthook が動いている保証がないので、ワークフローとシェルスクリプトの検査も CI で行う
+  lint:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -96,8 +96,11 @@ jobs:
       - name: Run actionlint
         run: actionlint
 
+      - name: Run ShellCheck
+        run: git ls-files -z '*.sh' | xargs -0 shellcheck
+
   auto-merge:
-    needs: [linux, windows, actionlint]
+    needs: [linux, windows, lint]
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'oborodice/vhsify'
     permissions:
